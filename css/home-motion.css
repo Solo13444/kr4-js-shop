@@ -1,0 +1,65 @@
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .hero,
+  .market-panel {
+    --home-pointer-x: 0;
+    --home-pointer-y: 0;
+  }
+
+  .hero::before {
+    position: absolute;
+    z-index: -1;
+    inset: 1.125rem 1.75rem;
+    pointer-events: none;
+    content: "";
+    background: radial-gradient(ellipse at 29% 56%, rgb(148 108 250 / 28%), transparent 57%),
+      radial-gradient(ellipse at 71% 21%, rgb(112 187 222 / 23%), transparent 51%);
+    opacity: .38;
+    translate: calc(var(--home-pointer-x) * 24px) calc(var(--home-pointer-y) * 13px);
+    transition: translate .58s cubic-bezier(.22, 1, .36, 1), opacity .55s ease;
+  }
+
+  .hero[data-home-pointer="active"]::before {
+    opacity: .85;
+    transition-duration: .19s, .28s;
+  }
+
+  .market-panel::before {
+    background: radial-gradient(ellipse 195px 158px at var(--glow-x, 50%) var(--glow-y, 45%),
+      rgb(181 156 255 / 27%), transparent);
+  }
+
+  .market-panel:hover::before {
+    opacity: 0;
+  }
+
+  .market-panel[data-home-pointer="active"]::before {
+    opacity: 1;
+  }
+
+  .market-panel .catalog-gauge__dial::before {
+    translate: calc(var(--home-pointer-x) * 9px) calc(var(--home-pointer-y) * 7px);
+  }
+
+  .market-panel .catalog-gauge__dial::after {
+    translate: calc(var(--home-pointer-x) * 5px) calc(var(--home-pointer-y) * 4px);
+  }
+
+  .market-panel .catalog-gauge__scale,
+  .market-panel .market-panel__platforms {
+    translate: calc(var(--home-pointer-x) * 3px) calc(var(--home-pointer-y) * 2px);
+  }
+
+  .market-panel .catalog-gauge__dial::before,
+  .market-panel .catalog-gauge__dial::after,
+  .market-panel .catalog-gauge__scale,
+  .market-panel .market-panel__platforms {
+    transition: translate .53s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .market-panel[data-home-pointer="active"] .catalog-gauge__dial::before,
+  .market-panel[data-home-pointer="active"] .catalog-gauge__dial::after,
+  .market-panel[data-home-pointer="active"] .catalog-gauge__scale,
+  .market-panel[data-home-pointer="active"] .market-panel__platforms {
+    transition-duration: .15s;
+  }
+}

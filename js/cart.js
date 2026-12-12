@@ -10,15 +10,23 @@ function initCart() {
   const list = cartPage?.querySelector("[data-cart-items]");
   const empty = cartPage?.querySelector("[data-cart-empty]");
   const content = cartPage?.querySelector("[data-cart-content]");
+  const totalPrice = cartPage?.querySelector("[data-cart-total]");
   const promoForm = cartPage?.querySelector("[data-cart-promo-form]");
   const promoInput = promoForm?.elements.promo;
   const promoStatus = cartPage?.querySelector("[data-cart-promo-status]");
   const promoRemove = cartPage?.querySelector("[data-cart-promo-remove]");
+  const summaryForm = cartPage?.querySelector("[data-cart-invoice]");
+  const invoiceButton = summaryForm?.querySelector("button");
+  const pricingStatus = cartPage?.querySelector("[data-cart-pricing-status]");
+  const serverPricingEnabled = Boolean(document.querySelector('meta[name="socialmarket-cart-api"]'));
   const fromCart = new URLSearchParams(location.search).get("from") === "cart";
   const orderSummary = fromCart ? document.querySelector("[data-cart-order-summary]") : null;
   const status = document.querySelector("[data-cart-status]") || createStatus();
   let canUseStorage = true;
   let statusTimer;
+  let quoteController;
+  let displayedTotal;
+  let displayedCount;
   let state = { items: [], promoCode: "" };
   state = readCart();
 
@@ -81,6 +89,7 @@ function initCart() {
 
   function announce(message) {
     status.textContent = message;
+    shopMotion.enter(status);
     window.clearTimeout(statusTimer);
     statusTimer = window.setTimeout(() => { status.textContent = ""; }, 4500);
   }
@@ -117,6 +126,7 @@ function initCart() {
     heading.append(link);
     const unitPrice = makeElement("p", "cart__unit-price",
       `${formatPrice(getProductPrice(product))} за единицу`);
+    unitPrice.dataset.cartUnitPrice = "";
     detail.append(heading, unitPrice);
 
     const controls = makeElement("div", "cart__item-actions");
@@ -173,6 +183,74 @@ function initCart() {
     });
   }
 
+  function renderPrices({ subtotal, discount, total }, count) {
+    if (orderSummary) {
+      orderSummary.hidden = count === 0;
+      orderSummary.textContent = count
+        ? "В корзине " + countText(count) + ". Сумма заявки — " + formatPrice(total) + "."
+        : "";
+    }
+    if (!cartPage) return;
+
+    cartPage.querySelector("[data-cart-subtotal]").textContent = formatPrice(subtotal);
+    cartPage.querySelector("[data-cart-discount]").textContent = "−" + formatPrice(discount);
+    totalPrice.textContent = formatPrice(total);
+    if (displayedTotal !== undefined && displayedTotal !== total && count > 0) {
+      shopMotion.pulse(totalPrice, 1.08);
+    }
+    displayedTotal = total;
+  }
+
+  async function requestServerQuote(count) {
+    quoteController?.abort();
+    quoteController = null;
+    if (invoiceButton) {
+      invoiceButton.disabled = true;
+      summaryForm.elements.cart.value = "";
+    }
+    if (!serverPricingEnabled || !count || (!cartPage && !orderSummary)) return;
+
+    const controller = new AbortController();
+    quoteController = controller;
+    const timeout = window.setTimeout(() => controller.abort(), 5000);
+    const cartSnapshot = JSON.stringify(state);
+    if (pricingStatus) pricingStatus.textContent = "Уточняем сумму на сервере…";
+
+    try {
+      const response = await fetch("api/cart/quote", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: cartSnapshot,
+        signal: controller.signal
+      });
+      if (!response.ok) throw new Error("Сервер отклонил расчёт.");
+      const receipt = await response.json();
+      if (quoteController !== controller) return;
+      renderPrices(receipt, count);
+
+      if (list) {
+        const linesByID = new Map(receipt.lines.map(line => [line.id, line]));
+        for (const row of list.children) {
+          const line = linesByID.get(row.dataset.cartRow);
+          if (!line) continue;
+          row.querySelector("[data-cart-unit-price]").textContent = formatPrice(line.unitPrice) + " за единицу";
+          row.querySelector("[data-cart-row-total]").textContent = formatPrice(line.total);
+        }
+      }
+      if (invoiceButton) {
+        summaryForm.elements.cart.value = cartSnapshot;
+        invoiceButton.disabled = false;
+        pricingStatus.textContent = "Сумма рассчитана на Go. Счёт откроется в новой вкладке.";
+      }
+    } catch {
+      if (quoteController === controller && pricingStatus) {
+        pricingStatus.textContent = "Сервер недоступен. Показан расчёт браузера, счёт пока недоступен.";
+      }
+    } finally {
+      window.clearTimeout(timeout);
+    }
+  }
+
   function render() {
     const count = state.items.reduce((sum, item) => sum + item.quantity, 0);
     const subtotal = state.items.reduce((sum, item) => {
@@ -185,12 +263,12 @@ function initCart() {
     counters.forEach(counter => {
       counter.classList.add("cart-count");
       counter.textContent = String(count);
+      if (displayedCount !== undefined && displayedCount !== count) shopMotion.pulse(counter);
     });
+    displayedCount = count;
 
-    if (orderSummary) {
-      orderSummary.hidden = count === 0;
-      orderSummary.textContent = `В корзине ${countText(count)}. Сумма заявки — ${formatPrice(total)}.`;
-    }
+    renderPrices({ subtotal, discount, total }, count);
+    requestServerQuote(count);
 
     if (!cartPage) return;
 
@@ -198,10 +276,7 @@ function initCart() {
     if (count > 0) content.hidden = false;
     updateRows();
     content.hidden = count === 0;
-    cartPage.querySelector("[data-cart-subtotal]").textContent = formatPrice(subtotal);
-    cartPage.querySelector("[data-cart-discount]").textContent = `−${formatPrice(discount)}`;
     cartPage.querySelector("[data-cart-discount-row]").hidden = !state.promoCode;
-    cartPage.querySelector("[data-cart-total]").textContent = formatPrice(total);
     promoRemove.hidden = !state.promoCode;
     if (count === 0) {
       promoForm.reset();

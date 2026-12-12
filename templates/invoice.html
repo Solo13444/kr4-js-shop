@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Счёт SocialMarket</title>
+  <link rel="icon" href="/images/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/css/invoice.css">
+  <script src="/js/invoice.js" defer></script>
+</head>
+<body>
+  <main class="invoice">
+    <p class="invoice__brand">SocialMarket</p>
+    <h1>Счёт по корзине</h1>
+    <p class="invoice__note">Учебный расчёт. Оплата по этому счёту не предусмотрена.</p>
+    <div class="invoice__items">
+      <table>
+        <caption>Состав корзины и цены в рублях</caption>
+        <thead>
+          <tr>
+            <th scope="col">Предложение</th>
+            <th scope="col">Количество</th>
+            <th scope="col">Цена</th>
+            <th scope="col">Сумма</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .Lines}}
+          <tr>
+            <th scope="row">{{.Title}}</th>
+            <td>{{.Quantity}}</td>
+            <td>{{rubles .UnitPrice}}</td>
+            <td>{{rubles .Total}}</td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+    </div>
+    <dl class="invoice__totals">
+      <div><dt>Товары</dt><dd>{{rubles .Subtotal}}</dd></div>
+      {{if .PromoCode}}<div><dt>Скидка {{.PromoCode}}</dt><dd>−{{rubles .Discount}}</dd></div>{{end}}
+      <div class="invoice__total"><dt>Итого</dt><dd>{{rubles .Total}}</dd></div>
+    </dl>
+    <div class="invoice__actions">
+      <button type="button" data-invoice-print>Печать или PDF</button>
+      <a href="/cart.html">К корзине</a>
+    </div>
+  </main>
+</body>
+</html>

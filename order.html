@@ -2,22 +2,48 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Форма демонстрационной заявки с проверкой обязательных полей.">
-  <title>Оформление заявки | SocialMarket</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+  <!-- Метаданные страницы -->
+  <meta name="description" content="Локальная форма проверки учебной заявки на демонстрационные предложения SocialMarket.">
+  <title>Учебная заявка | SocialMarket</title>
+  <meta name="theme-color" content="#181b37">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="SocialMarket">
+  <meta property="og:title" content="Учебная заявка | SocialMarket">
+  <meta property="og:description" content="Локальная форма проверки учебной заявки на демонстрационные предложения SocialMarket.">
+  <meta property="og:url" content="https://solo13444.github.io/kr4-js-shop/order.html">
+  <meta property="og:image" content="https://solo13444.github.io/kr4-js-shop/images/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SocialMarket на фиолетовом градиенте, логотипы семи платформ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Учебная заявка | SocialMarket">
+  <meta name="twitter:description" content="Локальная форма проверки учебной заявки на демонстрационные предложения SocialMarket.">
+  <meta name="twitter:image" content="https://solo13444.github.io/kr4-js-shop/images/social-preview.png">
+  <meta name="twitter:image:alt" content="SocialMarket на фиолетовом градиенте, логотипы семи платформ">
+  <meta name="robots" content="noindex, follow">
   <link rel="icon" href="images/favicon.png" type="image/png">
+  <script src="js/theme.js"></script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/cart.css">
   <link rel="stylesheet" href="css/interactive.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/account-assistant.css">
+  <link rel="stylesheet" href="css/cursor.css">
   <script src="js/data.js" defer></script>
   <script src="js/pricing.js" defer></script>
   <script src="js/products.js" defer></script>
+  <script src="js/motion.js" defer></script>
   <script src="js/catalog.js" defer></script>
   <script src="js/validation.js" defer></script>
   <script src="js/modal.js" defer></script>
   <script src="js/cart.js" defer></script>
+  <script src="js/account.js" defer></script>
+  <script src="js/assistant.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/seo.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">К основному содержимому</a>
@@ -36,9 +62,13 @@
         <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" aria-current="page" href="order.html">Заявка</a></li>
         <li class="site-nav__item"><a class="site-nav__link " href="contacts.html">Контакты</a></li>
         <li class="site-nav__item"><a class="site-nav__link" href="cart.html">Корзина <span class="cart-count" data-cart-count>0</span></a></li>
+        <li class="site-nav__item"><a class="site-nav__link" href="account.html">Кабинет</a></li>
       </ul>
     </nav>
-    <a class="button button--small button--outline site-header__cta" href="order.html">Оставить заявку <span aria-hidden="true">↗</span></a>
+    <button class="button button--outline theme-toggle" type="button" aria-label="Тёмная тема" aria-pressed="false" title="Тёмная тема" data-theme-toggle hidden>
+      <span class="theme-toggle__moon" aria-hidden="true">☾</span>
+      <span class="theme-toggle__sun" aria-hidden="true">☀</span>
+    </button>
   </div>
 </header>
 <main id="main-content" tabindex="-1">
@@ -53,13 +83,6 @@
   </section>
   <section class="section section--order">
     <div class="container order-layout">
-      <aside class="order-aside">
-        <span class="order-aside__icon" aria-hidden="true">↗</span>
-        <p class="eyebrow eyebrow--light">СЛЕДУЮЩИЙ ШАГ</p>
-        <h2 class="order-aside__title">Заявка в несколько полей</h2>
-        <p class="order-aside__text">Имя, контакты и тема обращения нужны только для демонстрации формы в учебном проекте.</p>
-        <a class="order-aside__link" href="catalog.html">Вернуться к каталогу <span aria-hidden="true">→</span></a>
-      </aside>
       <div class="order-form-card">
         <div class="order-form-card__heading"><h2 class="order-form-card__title">Данные для заявки</h2><span class="required-note">Все поля обязательны</span></div>
         <form class="order-form" data-request-form action="#" method="post">
@@ -105,6 +128,13 @@
   <p class="order-form__message" data-form-message role="status"></p>
 </form>
       </div>
+      <aside class="order-aside">
+        <span class="order-aside__icon" aria-hidden="true">↗</span>
+        <p class="eyebrow eyebrow--light">СЛЕДУЮЩИЙ ШАГ</p>
+        <h2 class="order-aside__title">Заявка в несколько полей</h2>
+        <p class="order-aside__text">Имя, контакты и тема обращения нужны только для демонстрации формы в учебном проекте.</p>
+        <a class="order-aside__link" href="catalog.html">Вернуться к каталогу <span aria-hidden="true">→</span></a>
+      </aside>
     </div>
   </section>
 </main>

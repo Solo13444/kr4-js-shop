@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="title">
+  <title id="title">Twitch</title>
+  <rect width="120" height="120" rx="25" fill="#6F43BE"/>
+  <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M33 35h53v33L71 83H54L42 94V83h-9Z"/><path d="m53 49 17 10-17 10Z"/></g>
+</svg>

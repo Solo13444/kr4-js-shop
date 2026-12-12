@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://solo13444.github.io/kr4-js-shop/sitemap.xml

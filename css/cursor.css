@@ -1,0 +1,21 @@
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) and (prefers-reduced-motion: no-preference) {
+  body {
+    cursor: url("../images/cursor-arrow.svg") 4 3, auto;
+  }
+
+  body :is(a[href], button, summary, select, label[for], input[type="checkbox"], input[type="radio"], input[type="range"]):not(:disabled) {
+    cursor: url("../images/cursor-link.svg") 13 4, pointer;
+  }
+
+  body :is(p, h1, h2, h3, h4, blockquote, textarea, input:not([type]), input:is([type="text"], [type="search"], [type="email"], [type="tel"], [type="password"], [type="url"], [type="number"]), [contenteditable]:not([contenteditable="false"])):not(:disabled) {
+    cursor: text;
+  }
+
+  body :is(a[href], button, summary, label[for]):not(:disabled) :is(p, h1, h2, h3, h4) {
+    cursor: inherit;
+  }
+
+  body :is(button, input, select, textarea):disabled {
+    cursor: not-allowed;
+  }
+}

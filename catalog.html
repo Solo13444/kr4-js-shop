@@ -2,22 +2,53 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Каталог демонстрационных карточек аккаунтов семи социальных платформ.">
-  <title>Каталог | SocialMarket</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
+  <!-- Метаданные страницы -->
+  <meta name="description" content="Демонстрационные аккаунты семи платформ. Найдите профиль по названию, отфильтруйте карточки и сравните цены и характеристики.">
+  <title>Каталог аккаунтов соцсетей | SocialMarket</title>
+  <meta name="theme-color" content="#181b37">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="SocialMarket">
+  <meta property="og:title" content="Каталог аккаунтов соцсетей | SocialMarket">
+  <meta property="og:description" content="Демонстрационные аккаунты семи платформ. Найдите профиль по названию, отфильтруйте карточки и сравните цены и характеристики.">
+  <meta property="og:url" content="https://solo13444.github.io/kr4-js-shop/catalog.html">
+  <meta property="og:image" content="https://solo13444.github.io/kr4-js-shop/images/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SocialMarket на фиолетовом градиенте, логотипы семи платформ">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Каталог аккаунтов соцсетей | SocialMarket">
+  <meta name="twitter:description" content="Демонстрационные аккаунты семи платформ. Найдите профиль по названию, отфильтруйте карточки и сравните цены и характеристики.">
+  <meta name="twitter:image" content="https://solo13444.github.io/kr4-js-shop/images/social-preview.png">
+  <meta name="twitter:image:alt" content="SocialMarket на фиолетовом градиенте, логотипы семи платформ">
+  <link rel="canonical" href="https://solo13444.github.io/kr4-js-shop/catalog.html">
+  <script type="application/ld+json" id="page-schema">
+    {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Каталог аккаунтов соцсетей | SocialMarket", "description": "Демонстрационные аккаунты семи платформ. Найдите профиль по названию, отфильтруйте карточки и сравните цены и характеристики.", "url": "https://solo13444.github.io/kr4-js-shop/catalog.html", "inLanguage": "ru"}
+  </script>
   <link rel="icon" href="images/favicon.png" type="image/png">
+  <script src="js/theme.js"></script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/cart.css">
   <link rel="stylesheet" href="css/interactive.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/account-assistant.css">
+  <link rel="stylesheet" href="css/cursor.css">
+  <link rel="stylesheet" href="css/card-motion.css">
   <script src="js/data.js" defer></script>
   <script src="js/pricing.js" defer></script>
   <script src="js/products.js" defer></script>
+  <script src="js/motion.js" defer></script>
+  <script src="js/card-motion.js" defer></script>
   <script src="js/catalog.js" defer></script>
   <script src="js/validation.js" defer></script>
   <script src="js/modal.js" defer></script>
   <script src="js/cart.js" defer></script>
+  <script src="js/account.js" defer></script>
+  <script src="js/assistant.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script src="js/seo.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main-content">К основному содержимому</a>
@@ -36,9 +67,13 @@
         <li class="site-nav__item"><a class="site-nav__link " href="order.html">Заявка</a></li>
         <li class="site-nav__item"><a class="site-nav__link " href="contacts.html">Контакты</a></li>
         <li class="site-nav__item"><a class="site-nav__link" href="cart.html">Корзина <span class="cart-count" data-cart-count>0</span></a></li>
+        <li class="site-nav__item"><a class="site-nav__link" href="account.html">Кабинет</a></li>
       </ul>
     </nav>
-    <a class="button button--small button--outline site-header__cta" href="order.html">Оставить заявку <span aria-hidden="true">↗</span></a>
+    <button class="button button--outline theme-toggle" type="button" aria-label="Тёмная тема" aria-pressed="false" title="Тёмная тема" data-theme-toggle hidden>
+      <span class="theme-toggle__moon" aria-hidden="true">☾</span>
+      <span class="theme-toggle__sun" aria-hidden="true">☀</span>
+    </button>
   </div>
 </header>
 <main id="main-content" tabindex="-1">
@@ -46,60 +81,48 @@
     <div class="container">
       <nav class="breadcrumbs" aria-label="Хлебные крошки"><a class="breadcrumbs__link" href="index.html">Главная</a><span class="breadcrumbs__separator" aria-hidden="true">/</span><span class="breadcrumbs__current" aria-current="page">Каталог</span></nav>
       <p class="eyebrow">КАТАЛОГ</p>
-      <h1 class="page-intro__title">Аккаунты социальных сетей</h1>
+      <h1 class="page-intro__title">Аккаунты и цифровые профили</h1>
       <p class="page-intro__text">Выберите платформу, изучите демонстрационные характеристики и откройте карточку товара.</p>
     </div>
   </section>
   <section class="section section--catalog">
     <div class="container catalog-layout">
       <aside class="catalog-filters" aria-labelledby="catalog-filters-title" data-catalog-filters>
-        <div class="catalog-filters__header"><span class="catalog-filters__icon" aria-hidden="true">☷</span><h2 class="catalog-filters__title" id="catalog-filters-title">Категории и фильтры</h2></div>
-        <div class="catalog-filters__group">
-          <h3 class="catalog-filters__group-title">Страницы категорий</h3>
-          <ul class="category-list" role="list">
-            <li class="category-list__item"><a class="category-list__link" href="category.html?platform=instagram"><span class="category-list__dot category-list__dot--instagram"></span>Instagram <span class="category-list__count">02</span></a></li>
-            <li class="category-list__item"><a class="category-list__link" href="category.html?platform=tiktok"><span class="category-list__dot category-list__dot--tiktok"></span>TikTok <span class="category-list__count">01</span></a></li>
-            <li class="category-list__item"><a class="category-list__link" href="category.html?platform=telegram"><span class="category-list__dot category-list__dot--telegram"></span>Telegram <span class="category-list__count">01</span></a></li>
-            <li class="category-list__item"><a class="category-list__link" href="category.html?platform=snapchat"><span class="category-list__dot category-list__dot--snapchat"></span>Snapchat <span class="category-list__count">01</span></a></li>
-            <li class="category-list__item"><a class="category-list__link" href="category.html?platform=whatsapp"><span class="category-list__dot category-list__dot--whatsapp"></span>WhatsApp <span class="category-list__count">01</span></a></li>
-            <li class="category-list__item"><a class="category-list__link" href="category.html?platform=facebook"><span class="category-list__dot category-list__dot--facebook"></span>Facebook <span class="category-list__count">01</span></a></li>
-            <li class="category-list__item"><a class="category-list__link" href="category.html?platform=discord"><span class="category-list__dot category-list__dot--discord"></span>Discord <span class="category-list__count">01</span></a></li>
-          </ul>
+        <div class="catalog-filters__header">
+          <h2 class="catalog-filters__title" id="catalog-filters-title">Найти товар</h2>
+          <button class="button button--outline catalog-filters__toggle" type="button" aria-controls="catalog-filter-options" aria-expanded="false" data-filter-toggle hidden>Фильтры</button>
         </div>
-        <div class="catalog-filters__group catalog-filters__group--controls">
-          <h3 class="catalog-filters__group-title">Поиск и фильтры</h3>
-          <label class="catalog-filters__label" for="catalog-search">Название товара</label>
-          <input class="catalog-filters__select" id="catalog-search" type="search" placeholder="Например, Creator" data-product-search>
-          <label class="catalog-filters__label" for="platform-filter">Платформа</label>
-          <select class="catalog-filters__select" id="platform-filter" data-platform-filter>
-            <option value="all">Все платформы</option>
-            <option value="instagram">Instagram</option>
-            <option value="tiktok">TikTok</option>
-            <option value="telegram">Telegram</option>
-            <option value="snapchat">Snapchat</option>
-            <option value="whatsapp">WhatsApp</option>
-            <option value="facebook">Facebook</option>
-            <option value="discord">Discord</option>
-          </select>
-          <label class="catalog-filters__label" for="catalog-sort">Сортировка</label>
-          <select class="catalog-filters__select" id="catalog-sort" data-product-sort>
-            <option value="original">По порядку в каталоге</option>
-            <option value="price-up">Сначала дешевле</option>
-            <option value="price-down">Сначала дороже</option>
-            <option value="title">По названию</option>
-          </select>
-          <label class="catalog-filters__label catalog-filters__price-label" for="price-filter">
-            <span>Максимальная цена</span><output data-price-output for="price-filter">3 000 ₽</output>
-          </label>
-          <input class="catalog-filters__range" id="price-filter" type="range" min="900" max="3000" step="100" value="3000" data-price-filter>
-          <div class="catalog-filters__range-labels"><span>900 ₽</span><span>3 000 ₽</span></div>
-          <button class="catalog-filters__reset" type="button" data-filter-reset>Сбросить фильтры</button>
-          <p class="catalog-filters__summary" data-filter-summary role="status"></p>
+        <label class="visually-hidden" for="catalog-search">Название товара</label>
+        <input class="catalog-filters__select" id="catalog-search" type="search" placeholder="Например, Telegram или Gmail" data-product-search>
+        <div id="catalog-filter-options" data-filter-options>
+          <div class="catalog-filters__group catalog-filters__group--controls">
+            <label class="catalog-filters__label" for="platform-filter">Платформа</label>
+            <select class="catalog-filters__select" id="platform-filter" data-platform-filter>
+              <option value="all">Все платформы</option>
+            </select>
+            <label class="catalog-filters__label" for="catalog-sort">Сортировка</label>
+            <select class="catalog-filters__select" id="catalog-sort" data-product-sort>
+              <option value="original">По порядку в каталоге</option>
+              <option value="price-up">Сначала дешевле</option>
+              <option value="price-down">Сначала дороже</option>
+              <option value="title">По названию</option>
+            </select>
+            <label class="catalog-filters__label catalog-filters__price-label" for="price-filter">
+              <span>Максимальная цена</span><output data-price-output for="price-filter"></output>
+            </label>
+            <input class="catalog-filters__range" id="price-filter" type="range" step="50" data-price-filter>
+            <div class="catalog-filters__range-labels" aria-hidden="true"><span data-price-min></span><span data-price-max></span></div>
+            <button class="catalog-filters__reset" type="button" data-filter-reset>Сбросить фильтры</button>
+          </div>
+          <details class="catalog-filters__group catalog-category-jump">
+            <summary class="catalog-filters__group-title">Страницы платформ</summary>
+            <ul class="category-list" role="list" data-category-list></ul>
+          </details>
         </div>
-        <div class="catalog-filters__note"><span aria-hidden="true">i</span><p>Выберите платформу и предельную цену. Фильтры применяются сразу, без перезагрузки страницы.</p></div>
+        <p class="catalog-filters__summary" data-filter-summary role="status"></p>
       </aside>
       <section class="catalog-products" aria-labelledby="catalog-products-title">
-        <div class="catalog-products__header"><div><p class="eyebrow">КАТАЛОГ АККАУНТОВ</p><h2 class="catalog-products__title" id="catalog-products-title">Все предложения</h2></div><span class="catalog-products__count" data-visible-count></span></div>
+        <div class="catalog-products__header"><div><h2 class="catalog-products__title" id="catalog-products-title">Все предложения</h2></div><span class="catalog-products__count" data-visible-count></span></div>
         <p class="catalog-products__count" data-product-stats></p>
         <div class="products-grid products-grid--catalog" data-product-list></div>
         <div class="catalog-empty-state" data-catalog-empty hidden>
@@ -119,7 +142,7 @@
       </div>
       <div class="table-wrap comparison-table-wrap">
         <table class="specifications-table comparison-table">
-          <caption>Характеристики восьми демонстрационных предложений</caption>
+          <caption>Характеристики демонстрационных предложений</caption>
           <thead><tr><th scope="col">Платформа</th><th scope="col">Карточка</th><th scope="col">Аудитория</th><th scope="col">Тип контента</th><th scope="col">Цена</th></tr></thead>
           <tbody data-comparison-products></tbody>
         </table>

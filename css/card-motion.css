@@ -1,0 +1,97 @@
+.product-card:hover,
+.product-card:focus-within,
+.product-card:hover .product-card__icon,
+.product-card:focus-within .product-card__icon {
+  transform: none;
+}
+
+.product-card:hover .product-card__visual,
+.product-card:focus-within .product-card__visual {
+  filter: none;
+}
+
+.platform-tile:hover {
+  translate: none;
+}
+
+.product-card:has(:focus-visible),
+.platform-tile:focus-visible {
+  border-color: var(--color-focus);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.product-card, .platform-tile) {
+    --card-ease: cubic-bezier(.22, 1, .36, 1);
+    transition: transform .26s var(--card-ease), border-color .2s ease, box-shadow .26s var(--card-ease);
+  }
+
+  .product-card:has(.product-card__actions :enabled:active),
+  .product-card:has(.product-card__actions a:active),
+  .platform-tile:active {
+    transform: translateY(1px) scale(.99);
+    transition-duration: .12s;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .platform-tile {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .product-card__visual {
+    isolation: isolate;
+    overflow: clip;
+  }
+
+  :is(.product-card, .platform-tile)::before {
+    position: absolute;
+    inset: 100% 0 -5px;
+    content: "";
+  }
+
+  :is(.product-card, .platform-tile):hover:not(:active) {
+    transform: translateY(-4px);
+    border-color: var(--color-primary);
+    box-shadow: 0 .75rem 1.8rem color-mix(in srgb, var(--color-primary) 16%, transparent);
+  }
+
+  :is(.product-card__visual, .platform-tile)::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(ellipse at var(--card-light-x, 50%) var(--card-light-y, 50%),
+      color-mix(in srgb, var(--platform-tint, var(--color-primary)) 32%, transparent), transparent 68%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .32s ease;
+    content: "";
+  }
+
+  .product-card:hover .product-card__visual::after,
+  .platform-tile:hover::after {
+    opacity: 1;
+  }
+
+  :is(.product-card__icon, .platform-tile img, .platform-tile__arrow) {
+    transition: transform .32s var(--card-ease);
+  }
+
+  .product-card:hover .product-card__icon {
+    transform: translate(var(--card-drift-x, 0), calc(var(--card-drift-y, 0px) - 3px))
+      rotate(var(--card-drift-angle, 0deg)) scale(1.13);
+  }
+
+  .platform-tile:hover img {
+    transform: translate(var(--card-drift-x, 0), calc(var(--card-drift-y, 0px) - 1px)) scale(1.08);
+  }
+
+  .platform-tile:hover .platform-tile__arrow {
+    transform: translate(2px, -2px);
+  }
+
+  .platform-tile:active .platform-tile__arrow {
+    transform: scale(.9);
+  }
+}

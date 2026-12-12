@@ -77,6 +77,7 @@ function initRequestForms() {
         return;
       }
 
+      recordDemoRequest(form);
       form.reset();
       showMessage("Заявка подготовлена. Данные введены в учебном режиме и остались в браузере.");
       message.focus();
